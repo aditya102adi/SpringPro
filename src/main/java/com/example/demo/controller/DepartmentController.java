@@ -50,5 +50,5 @@ public class DepartmentController {
 		return new ResponseEntity<>(departmentService.deleteDepartment(dept_id), HttpStatus.OK);
 		
 	}
-	
+
 }

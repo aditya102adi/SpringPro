@@ -10,5 +10,7 @@ public interface DepartmentService {
 	Department addDepartment(DepartmentDTO departmentDTO);
 
 	Boolean deleteDepartment(Long dept_id);
+
+	Department findDepartmentByName(String deptNam);
 	
 }

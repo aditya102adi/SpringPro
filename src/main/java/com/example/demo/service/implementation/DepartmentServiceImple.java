@@ -51,4 +51,11 @@ public class DepartmentServiceImple implements DepartmentService {
 		
 		return true;
 	}
+	
+	
+	@Override
+	public Department findDepartmentByName(String name) {
+		return departmentRepository.findByName(name).
+				orElseThrow(()-> new RuntimeException("Department Not Found With Name: " + name));
+	}
 }

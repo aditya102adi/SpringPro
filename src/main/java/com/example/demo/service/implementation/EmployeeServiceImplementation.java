@@ -1,11 +1,16 @@
 package com.example.demo.service.implementation;
 
+import java.util.List;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import com.example.demo.entity.Department;
 import com.example.demo.entity.Employee;
+import com.example.demo.entity.DTO.AssignEmployeeDTO;
 import com.example.demo.entity.DTO.EmployeeDTO;
 import com.example.demo.repository.EmployeeRepo;
+import com.example.demo.service.DepartmentService;
 import com.example.demo.service.EmployeeService;
 
 import lombok.RequiredArgsConstructor;
@@ -18,6 +23,7 @@ public class EmployeeServiceImplementation implements EmployeeService {
 	
 	private final EmployeeRepo employeeRepo;
 	private final ModelMapper modelMapper;
+	private final DepartmentService departmentService;
 	
 	@Override
 	public Employee findEmpById(Long empId) {
@@ -75,6 +81,28 @@ public class EmployeeServiceImplementation implements EmployeeService {
 		}
 		
 		return employeeRepo.save(emp);
+	}
+	
+	@Override
+	public Employee assignDepartment(AssignEmployeeDTO assignEmployeeDTO) {
+		
+		Department department = departmentService.findDepartmentByName(assignEmployeeDTO.getDeptNam());
+		Employee emp = employeeRepo.findByName(assignEmployeeDTO.getEmpName()).
+				orElseThrow(() -> new RuntimeException("Employee Not Found with Name: " + assignEmployeeDTO.getEmpName()));
+		
+		emp.setDepartment(department);
+		List<Employee> list = department.getEmployees();
+		list.add(emp);
+		department.setEmployees(list);
+		
+		employeeRepo.save(emp);
+		
+		return emp;
+	}
+	
+	@Override
+	public List<Employee> getAllEmployee() {
+		return employeeRepo.findAll();
 	}
 	
 }
